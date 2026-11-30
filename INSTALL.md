@@ -33,9 +33,10 @@ bash scripts/build-app.sh
 open dist/SysMon.app
 ```
 
-Wait for `Built .../dist/SysMon.app`. The settings window opens on launch,
-and all metric checkboxes start unchecked. The **SM** recovery item appears
-until you enable metrics in Settings.
+Wait for `Built .../dist/SysMon.app`. On first launch, Settings opens and all
+metrics start hidden. Click **Save** to apply settings and quit SysMon, then
+launch it again to monitor. Later launches start silently in the menu bar.
+The **SM** recovery item appears while all metrics are hidden.
 
 ### 4. Keep it in Applications
 
@@ -43,7 +44,7 @@ until you enable metrics in Settings.
 open dist
 ```
 
-Quit the test copy using the combined menu bar indicator → **Quit SysMon**, then drag **SysMon.app** into
+Quit the test copy using the SysMon menu → **Quit SysMon**, then drag **SysMon.app** into
 **Applications** in Finder and launch that copy. You can also launch it from Launchpad if listed.
 Keep the source folder if you want to [update later](#update) or use the
 [Terminal uninstaller](#from-terminal).
@@ -89,7 +90,7 @@ recovery location until you have restored or verified the app.
 
 ### From the app — easiest
 
-1. Click or right-click any metric (or **SM** if all metrics are hidden).
+1. Right-click the indicators (or click **SM** if all metrics are hidden).
 2. Choose **Uninstall SysMon…**, also available in the settings window.
 3. Optionally check **Also remove saved settings**.
 4. Choose **Move to Trash**, or **Cancel** to keep the app.

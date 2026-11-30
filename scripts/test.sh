@@ -5,6 +5,9 @@ cd "$PROJECT_DIR"
 mkdir -p .build/ModuleCache
 bash scripts/test-app-removal.sh
 swiftc -swift-version 6 -module-cache-path .build/ModuleCache \
+    Sources/SysMon/SettingsStore.swift Tests/SettingsStoreTests.swift -o .build/settings-store-tests
+.build/settings-store-tests
+swiftc -swift-version 6 -module-cache-path .build/ModuleCache \
     Sources/SysMon/SettingsStore.swift Sources/SysMon/MetricReading.swift \
     Sources/SysMon/SystemSampler.swift Sources/SysMon/NativeSystemCounters.swift \
     Tests/SysMonTests/CollectorTests.swift -o .build/collector-tests

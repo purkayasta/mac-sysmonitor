@@ -4,10 +4,11 @@
 
 ## Settings or metrics are missing
 
-Open **Settings…** from the menu bar, or launch SysMon again from Applications.
+Right-click the indicators and choose **Settings…**, or click **SM** when all
+metrics are hidden. Reopening a running SysMon also opens Settings.
 All metrics start hidden; the **SM** recovery menu lets you enable them.
-Click **Save** to apply changes and close Settings. Closing with pending edits
-offers Save, Cancel, or Discard.
+Click **Save** to apply changes and quit SysMon, then launch it again to monitor.
+Closing Settings with pending edits offers Save, Cancel, or Discard.
 
 ## A reading says Measuring… or Unavailable
 
