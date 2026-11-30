@@ -58,10 +58,16 @@ final class SettingsStore {
     private static let defaultInterval = 3
     private static let intervalKey = "refreshIntervalSeconds"
     private static let launchAtLoginKey = "launchAtLogin"
+    private static let configuredKey = "configurationSaved"
     private let defaults: UserDefaults
+    private(set) var hasConfiguration: Bool
 
-    init(defaults: UserDefaults = .standard) {
+    init(defaults: UserDefaults = .standard, domain: String = Bundle.main.bundleIdentifier ?? "dev.local.mac-sysmonitor") {
         self.defaults = defaults
+        let saved = defaults.persistentDomain(forName: domain) ?? [:]
+        hasConfiguration = saved[Self.configuredKey] as? Bool == true || saved.keys.contains {
+            $0 == Self.intervalKey || $0 == Self.launchAtLoginKey || $0.hasPrefix("metric.")
+        }
         var registration: [String: Any] = [Self.intervalKey: Self.defaultInterval, Self.launchAtLoginKey: false]
         for metric in Metric.allCases {
             registration[visibilityKey(metric)] = false
@@ -91,6 +97,8 @@ final class SettingsStore {
     }
 
     func apply(_ changes: SettingsChanges) -> SettingsChanges {
+        defaults.set(true, forKey: Self.configuredKey)
+        hasConfiguration = true
         var applied = SettingsChanges()
         for (metric, enabled) in changes.visibility where enabled != isEnabled(metric) {
             defaults.set(enabled, forKey: visibilityKey(metric))

@@ -17,10 +17,15 @@ downloadable releases are planned.
 ## Make it yours
 
 Choose the metrics you want, with text, mini graphs, or both. Open **Settings**
-from the menu bar or launch SysMon again. Click **Save** to apply and close.
+from the menu bar or reopen a running SysMon. Click **Save** to apply and quit
+SysMon; launch it again to continue monitoring.
 
 All metrics start hidden; use the **SM** menu to enable them. Refresh defaults
-to **3 seconds**, and **Launch at Login** is optional.
+to **3 seconds**, and **Launch at Login** is optional. Once configured, SysMon
+starts silently in the menu bar.
+
+Click a visible metric to open Activity Monitor. Right-click the indicators to
+open the SysMon menu; when all metrics are hidden, click **SM** for the menu.
 
 ## Follows your Mac
 
@@ -34,3 +39,4 @@ light or dark appearance. No theme to configure.
 - [Contributing, development, and bug reports](CONTRIBUTING.md)
 - [Repository guidelines](AGENTS.md)
 - [Contact](CONTACT.md)
+- [MIT License](LICENSE)

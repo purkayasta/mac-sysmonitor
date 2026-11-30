@@ -27,7 +27,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         updateRecoveryItem()
         startSampling()
-        showSettings()
+        if !settings.hasConfiguration { showSettings() }
         DispatchQueue.main.async { [weak self] in self?.reportUpdateReady() }
     }
 
@@ -39,9 +39,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         item.button?.sendAction(on: [.leftMouseUp, .rightMouseUp])
         item.button?.appearance = nil
         item.button?.contentTintColor = nil
-        item.menu = makeMenu()
+        item.button?.target = self
+        item.button?.action = #selector(statusItemClicked(_:))
         statusItem = item
         refreshCombinedDisplay()
+    }
+
+    @objc private func statusItemClicked(_ sender: NSStatusBarButton) {
+        if NSApp.currentEvent?.type == .leftMouseUp && Metric.allCases.contains(where: settings.isEnabled) {
+            let url = URL(fileURLWithPath: "/System/Applications/Utilities/Activity Monitor.app")
+            NSWorkspace.shared.openApplication(at: url, configuration: NSWorkspace.OpenConfiguration())
+        } else if let item = statusItem {
+            item.menu = makeMenu()
+            sender.performClick(nil)
+            item.menu = nil
+        }
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {

@@ -137,8 +137,9 @@ and `Resources/Info.plist`.
    three display modes, the **Save** action, recovery of hidden indicators via
    the **SM** fallback when all metrics are hidden, saved preferences after
    relaunch, light and dark appearance, compact icon alignment at zero and unequal
-   readings, and network ordering with download above upload. Verify Save closes
-   Settings; exercise Save, Cancel, and Discard for pending edits on close and quit.
+   readings, and network ordering with download above upload. Verify Save quits
+   SysMon, configured startup is silent, and indicator clicks open Activity Monitor;
+   exercise Save, Cancel, and Discard for pending edits on close and quit.
 3. Commit with a concise imperative subject. Keep generated builds and
    credentials out of Git.
 4. Open a pull request with the behavior change, validation performed, and

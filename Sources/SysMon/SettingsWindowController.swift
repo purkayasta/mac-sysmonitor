@@ -148,7 +148,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         note.textColor = .secondaryLabelColor
         let uninstall = NSButton(title: "Uninstall SysMon…", target: self, action: #selector(uninstallApp))
         saveButton.target = self
-        saveButton.action = #selector(saveSettings)
+        saveButton.action = #selector(saveAndQuit)
         saveButton.keyEquivalent = "\r"
         let actions = NSStackView()
         actions.orientation = .horizontal
@@ -208,12 +208,16 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
     }
 
     private func updateSaveButton() {
-        saveButton.isEnabled = !pending.isEmpty
-        window?.isDocumentEdited = saveButton.isEnabled
+        saveButton.isEnabled = !pending.isEmpty || !settings.hasConfiguration
+        window?.isDocumentEdited = !pending.isEmpty
     }
 
-    @objc private func saveSettings() {
-        guard !pending.isEmpty else { return }
+    @objc private func saveAndQuit() {
+        saveSettings()
+        NSApplication.shared.terminate(nil)
+    }
+
+    private func saveSettings() {
         let changes = pending
         pending = SettingsChanges()
         updateSaveButton()
