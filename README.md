@@ -39,3 +39,4 @@ light or dark appearance. No theme to configure.
 - [Contributing, development, and bug reports](CONTRIBUTING.md)
 - [Repository guidelines](AGENTS.md)
 - [Contact](CONTACT.md)
+- [MIT License](LICENSE)
